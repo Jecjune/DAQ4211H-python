@@ -1,0 +1,8 @@
+/logs
+.venv
+*.csv
+adc_config.yaml
+linux-x86_64/
+linux-arm64/
+linux-arm32/
+__pycache__/

@@ -1,0 +1,77 @@
+# DAQ4211H 模拟输入(AI)采集参数配置
+# 当配置文件不存在时，脚本会在当前目录自动生成此文件
+# 开启的通道数量 * frequency = 总带宽点数 （对于usb接口，最大400k； 对于以太网，可以直接拉满）
+
+adc:
+  # ────────── 全局参数 ──────────
+  # 采样频率，单位Hz（硬件用共享ADC时钟，所有通道频率统一）
+  # 以太网接口: 1 - 250000, USB接口: 1 - 50000
+  frequency: 250000
+
+  # 使能的通道数 (1-8), 对应 channel_settings 的前 N 项
+  channels: 4
+
+  # 采样模式: "oneshot" 单次采样, "continuous" 连续采样
+  sample_mode: "continuous"
+
+  # 采样次数, 0 表示连续不间断采样
+  cycles: 0
+
+  # 每次循环每个通道读取的采样点数
+  # 注意：frequency / samples_per_read = 代码每次循环的时间。如果每次读取数量比较大，数据可能存在延迟；每次读取量较小，可能代码执行频率不够；
+  # 建议为500hz左右进行读取，即： frequency / 500 作为samples_per_read的值
+  samples_per_read: 500
+
+  # CSV 数据保存路径，留空则不保存
+  # 例: "./adc_data.csv" 或 "/home/user/data/adc_log.csv"
+  data_save_path: "/home/tl/ssd/docker_link/python/DAQ4211H/DAQ4211H/Example/python/adc_data.csv"
+
+  # ────────── 每通道独立参数 ──────────
+  # 索引 0~7 分别对应硬件通道 CH0~CH7
+  # voltage_range: "75V" | "60V" | "30V" | "15V" (均为±量程)
+  # bandwidth:      "low" (~25kHz) | "high" (~220kHz)
+  # bandwidth为模拟前端低通滤波器截止频率
+  # gain/offset: 手动校准参数，gain 默认 1.0，offset 默认 0.0
+  #   校准公式: 实际电压 = 原始电压 × gain + offset
+  channel_settings:
+    - voltage_range: "75V"
+      bandwidth: "high"
+      gain: 1.0
+      offset: 0.0
+    - voltage_range: "75V"
+      bandwidth: "high"
+      gain: 1.0
+      offset: 0.0
+    - voltage_range: "75V"
+      bandwidth: "high"
+      gain: 1.0
+      offset: 0.0
+    - voltage_range: "75V"
+      bandwidth: "high"
+      gain: 1.0
+      offset: 0.0
+    - voltage_range: "75V"
+      bandwidth: "high"
+      gain: 1.0
+      offset: 0.0
+    - voltage_range: "75V"
+      bandwidth: "high"
+      gain: 1.0
+      offset: 0.0
+    - voltage_range: "75V"
+      bandwidth: "high"
+      gain: 1.0
+      offset: 0.0
+    - voltage_range: "75V"
+      bandwidth: "high"
+      gain: 1.0
+      offset: 0.0
+
+# ────────── 以太网连接配置 (可选) ──────────
+# 不填写此段时使用自动发现 (设备已联网即可)
+# 采集卡默认为静态IP: 192.168.2.30, 子网掩码: 255.255.255.0
+# 如需修改网络配置，请使用 DAQ2_NetConfig 工具
+
+# eth_device:
+#   sn: "0612603002"        # 采集卡 SN 号 (标签上可查)
+#   ip: "192.168.2.30"      # 采集卡 IP 地址
